@@ -1,0 +1,8 @@
+*.zip
+*.xp3
+*.exe
+*.dll
+*.ttf
+*.log
+ko-cache/
+save/

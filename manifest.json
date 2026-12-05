@@ -1,0 +1,153 @@
+{
+  "version": "2026.12.05",
+  "editions": {
+    "full-voice": {
+      "exe": "ruitomo_fve.exe",
+      "launcher": "ruitomo_fve.exe",
+      "source_files": {
+        "data.xp3": "76dbc95d296d1e42b4ae93d508965971c25986f1733a69e3983879dd40d1c64b",
+        "ruitomo_fve.exe": "cd8753eb2388c7d8863c56a0fe3f260a89a887f43c234eefa8146220b6ee5b23"
+      },
+      "scenario_sha256": "21db792c10a476f1e92644a32003cc1902c9dff3452b8a5f9da612e77e95aa1c",
+      "graphics_sha256": "0bf5dc6c23f6e5d9e386c592d6b1f2251b052f45b435fcb5178d1d29e81bd8fd"
+    },
+    "fan-disc": {
+      "exe": "ruitomofd.exe",
+      "launcher": "ruitomofd_start.exe",
+      "source_files": {
+        "data.xp3": "c14efb4689c6d6c2d01474b7641d1ed146d7455d3ff4c00cac47c656a57ebb90",
+        "ruitomofd.exe": "920179c6da35c34bc96e3478e0818ed0fd1d6e86bed9e8d35385340aa4c89fbf",
+        "ruitomofd_start.exe": "f60e28a23053aea69c9f171884d5d58c95144ae1863461b2f1ad8fd6b13f4072",
+        "patch2.xp3": "ec74936c67079bd0fecfce432e9c71b39d52d456c553093192c963912fb0cf3f"
+      },
+      "scenario_sha256": "e9209293a2e2c6c76381cc766376c107f6ec527b3261cb84d3fabec832c208fc",
+      "graphics_sha256": "08ae54f4a89b62831d61c218653a8a45cb7acfc1aaf2bac97650b57cefbcf468"
+    }
+  },
+  "payloads": {
+    "full-voice": [
+      {
+        "source": "common/ko-fonts/NotoSansKR-VF.ttf",
+        "path": "ko-fonts/NotoSansKR-VF.ttf",
+        "sha256": "018174e8cdd366aff67c8d366c7dc806a7babbe7f2819fc23b00d59f7b8353d0"
+      },
+      {
+        "source": "common/KoreanMenuBridge.exe",
+        "path": "KoreanMenuBridge.exe",
+        "sha256": "286b62e45a3578f8a83da60ae8223fb4f319e3453903a17356f68625b64df9b5"
+      },
+      {
+        "source": "common/Start-Korean.cmd",
+        "path": "Start-Korean.cmd",
+        "sha256": "ef0a400b8b972821aa3e8e9e969f2dc0d3448183604ee57ecc311d41f1914bf9"
+      },
+      {
+        "source": "common/Start-Korean.ps1",
+        "path": "Start-Korean.ps1",
+        "sha256": "83a472407e8a6ec2289330101dae837665ee5c787f73cb83de3af7a0c7ddc9d7"
+      },
+      {
+        "source": "common/VC-Runtime-Download.url",
+        "path": "VC-Runtime-Download.url",
+        "sha256": "89d0007d88ea2f01e27890acc832a02eb1bfafe221f527161d5aa0fdac05c689"
+      },
+      {
+        "source": "common/version.dll",
+        "path": "version.dll",
+        "sha256": "52745037818beb55ef3c3006342658080b652f81fc652020780904ed2cf358d2"
+      },
+      {
+        "source": "full-voice/KoreanLaunch.json",
+        "path": "KoreanLaunch.json",
+        "sha256": "a608393cf08a1013a2029488f5333b53131da420e13888199295b442d97abf48"
+      },
+      {
+        "source": "full-voice/KoreanMenuBridge.cfg",
+        "path": "KoreanMenuBridge.cfg",
+        "sha256": "43f9a33e753d4b3e37774a54de0475a472a669b055ad8203143d784bb42b186b"
+      },
+      {
+        "source": "full-voice/patch.xp3",
+        "path": "patch.xp3",
+        "sha256": "0bf5dc6c23f6e5d9e386c592d6b1f2251b052f45b435fcb5178d1d29e81bd8fd"
+      },
+      {
+        "source": "full-voice/patch2.xp3",
+        "path": "patch2.xp3",
+        "sha256": "21db792c10a476f1e92644a32003cc1902c9dff3452b8a5f9da612e77e95aa1c"
+      },
+      {
+        "source": "licenses/KirikiriTools-MIT.txt",
+        "path": "ko-licenses/KirikiriTools-MIT.txt",
+        "sha256": "62dc34f41630a659329368e0ba1464906ebe798791426ae025cec3b588a101d3"
+      },
+      {
+        "source": "licenses/NotoSansKR-OFL.txt",
+        "path": "ko-licenses/NotoSansKR-OFL.txt",
+        "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+      }
+    ],
+    "fan-disc": [
+      {
+        "source": "common/ko-fonts/NotoSansKR-VF.ttf",
+        "path": "ko-fonts/NotoSansKR-VF.ttf",
+        "sha256": "018174e8cdd366aff67c8d366c7dc806a7babbe7f2819fc23b00d59f7b8353d0"
+      },
+      {
+        "source": "common/KoreanMenuBridge.exe",
+        "path": "KoreanMenuBridge.exe",
+        "sha256": "286b62e45a3578f8a83da60ae8223fb4f319e3453903a17356f68625b64df9b5"
+      },
+      {
+        "source": "common/Start-Korean.cmd",
+        "path": "Start-Korean.cmd",
+        "sha256": "ef0a400b8b972821aa3e8e9e969f2dc0d3448183604ee57ecc311d41f1914bf9"
+      },
+      {
+        "source": "common/Start-Korean.ps1",
+        "path": "Start-Korean.ps1",
+        "sha256": "83a472407e8a6ec2289330101dae837665ee5c787f73cb83de3af7a0c7ddc9d7"
+      },
+      {
+        "source": "common/VC-Runtime-Download.url",
+        "path": "VC-Runtime-Download.url",
+        "sha256": "89d0007d88ea2f01e27890acc832a02eb1bfafe221f527161d5aa0fdac05c689"
+      },
+      {
+        "source": "common/version.dll",
+        "path": "version.dll",
+        "sha256": "52745037818beb55ef3c3006342658080b652f81fc652020780904ed2cf358d2"
+      },
+      {
+        "source": "fan-disc/KoreanLaunch.json",
+        "path": "KoreanLaunch.json",
+        "sha256": "96a3aa843af89b5f2854ab9876fa99a1c1566620f524a760b1cd6a49bf62711b"
+      },
+      {
+        "source": "fan-disc/KoreanMenuBridge.cfg",
+        "path": "KoreanMenuBridge.cfg",
+        "sha256": "4aae0f863f9af845d4732858b6745eaf5200bf123a9177137a44afb8d9289203"
+      },
+      {
+        "source": "fan-disc/patch.xp3",
+        "path": "patch.xp3",
+        "sha256": "08ae54f4a89b62831d61c218653a8a45cb7acfc1aaf2bac97650b57cefbcf468"
+      },
+      {
+        "source": "fan-disc/patch3.xp3",
+        "path": "patch3.xp3",
+        "sha256": "e9209293a2e2c6c76381cc766376c107f6ec527b3261cb84d3fabec832c208fc"
+      },
+      {
+        "source": "licenses/KirikiriTools-MIT.txt",
+        "path": "ko-licenses/KirikiriTools-MIT.txt",
+        "sha256": "62dc34f41630a659329368e0ba1464906ebe798791426ae025cec3b588a101d3"
+      },
+      {
+        "source": "licenses/NotoSansKR-OFL.txt",
+        "path": "ko-licenses/NotoSansKR-OFL.txt",
+        "sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+      }
+    ]
+  }
+}
