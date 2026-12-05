@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.05",
+  "version": "2026.12.05-r2",
   "editions": {
     "full-voice": {
       "exe": "ruitomo_fve.exe",
@@ -9,7 +9,8 @@
         "ruitomo_fve.exe": "cd8753eb2388c7d8863c56a0fe3f260a89a887f43c234eefa8146220b6ee5b23"
       },
       "scenario_sha256": "21db792c10a476f1e92644a32003cc1902c9dff3452b8a5f9da612e77e95aa1c",
-      "graphics_sha256": "0bf5dc6c23f6e5d9e386c592d6b1f2251b052f45b435fcb5178d1d29e81bd8fd"
+      "graphics_sha256": "9a7dd193b35c81b178d9b88cc41ed68feeaf4d3bb509091c956180be976e87a3",
+      "opening_sha256": "2f562e1135e9ee3fcfc3659ee2846ec90251795ecf1af1cdcad4473944edf5f4"
     },
     "fan-disc": {
       "exe": "ruitomofd.exe",
@@ -21,7 +22,8 @@
         "patch2.xp3": "ec74936c67079bd0fecfce432e9c71b39d52d456c553093192c963912fb0cf3f"
       },
       "scenario_sha256": "e9209293a2e2c6c76381cc766376c107f6ec527b3261cb84d3fabec832c208fc",
-      "graphics_sha256": "08ae54f4a89b62831d61c218653a8a45cb7acfc1aaf2bac97650b57cefbcf468"
+      "graphics_sha256": "33c86be3c2481e64536664db0ddaffebd627b486f4b5fcd77f2acf436a487f14",
+      "opening_sha256": "82802d62f928ee4bb3840158a0fd15a273d3d23ab8d798e9600509d532ccf883"
     }
   },
   "payloads": {
@@ -69,7 +71,7 @@
       {
         "source": "full-voice/patch.xp3",
         "path": "patch.xp3",
-        "sha256": "0bf5dc6c23f6e5d9e386c592d6b1f2251b052f45b435fcb5178d1d29e81bd8fd"
+        "sha256": "9a7dd193b35c81b178d9b88cc41ed68feeaf4d3bb509091c956180be976e87a3"
       },
       {
         "source": "full-voice/patch2.xp3",
@@ -131,7 +133,7 @@
       {
         "source": "fan-disc/patch.xp3",
         "path": "patch.xp3",
-        "sha256": "08ae54f4a89b62831d61c218653a8a45cb7acfc1aaf2bac97650b57cefbcf468"
+        "sha256": "33c86be3c2481e64536664db0ddaffebd627b486f4b5fcd77f2acf436a487f14"
       },
       {
         "source": "fan-disc/patch3.xp3",
