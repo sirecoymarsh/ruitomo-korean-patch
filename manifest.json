@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.06",
+  "version": "2026.12.06-r2",
   "editions": {
     "full-voice": {
       "exe": "ruitomo_fve.exe",
@@ -8,7 +8,7 @@
         "data.xp3": "76dbc95d296d1e42b4ae93d508965971c25986f1733a69e3983879dd40d1c64b",
         "ruitomo_fve.exe": "cd8753eb2388c7d8863c56a0fe3f260a89a887f43c234eefa8146220b6ee5b23"
       },
-      "scenario_sha256": "21db792c10a476f1e92644a32003cc1902c9dff3452b8a5f9da612e77e95aa1c",
+      "scenario_sha256": "8ff9cf67d1aa7bd2c5a84da30218a3026aafdb7ed4ab31e4348dfb2997a0b0e1",
       "graphics_sha256": "25ce9cb75e4fe78700f0a820cefa644c81c52488b2ed27572f70b3d27b14f5dd",
       "opening_sha256": "38c3b6cee792e30225ed67bba75c331939d45806fcde1cecf6a14fc7aaace688"
     },
@@ -21,7 +21,7 @@
         "ruitomofd_start.exe": "f60e28a23053aea69c9f171884d5d58c95144ae1863461b2f1ad8fd6b13f4072",
         "patch2.xp3": "ec74936c67079bd0fecfce432e9c71b39d52d456c553093192c963912fb0cf3f"
       },
-      "scenario_sha256": "e9209293a2e2c6c76381cc766376c107f6ec527b3261cb84d3fabec832c208fc",
+      "scenario_sha256": "5902ae5e4ac00730cafc49ed266944e543e82537b97562df2f37703cd7c2ab79",
       "graphics_sha256": "980f256c0509ea423035969eb491e687534b4bd43295dd4f2eaabb7ccdd592c6",
       "opening_sha256": "4038a69a853bf7d890649b2b48377584e5214b64a20e2aefbb442351419b4113"
     }
@@ -76,7 +76,7 @@
       {
         "source": "full-voice/patch2.xp3",
         "path": "patch2.xp3",
-        "sha256": "21db792c10a476f1e92644a32003cc1902c9dff3452b8a5f9da612e77e95aa1c"
+        "sha256": "8ff9cf67d1aa7bd2c5a84da30218a3026aafdb7ed4ab31e4348dfb2997a0b0e1"
       },
       {
         "source": "licenses/KirikiriTools-MIT.txt",
@@ -138,7 +138,7 @@
       {
         "source": "fan-disc/patch3.xp3",
         "path": "patch3.xp3",
-        "sha256": "e9209293a2e2c6c76381cc766376c107f6ec527b3261cb84d3fabec832c208fc"
+        "sha256": "5902ae5e4ac00730cafc49ed266944e543e82537b97562df2f37703cd7c2ab79"
       },
       {
         "source": "licenses/KirikiriTools-MIT.txt",
