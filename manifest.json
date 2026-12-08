@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.06-r2",
+  "version": "2026.12.08",
   "editions": {
     "full-voice": {
       "exe": "ruitomo_fve.exe",
@@ -9,8 +9,8 @@
         "ruitomo_fve.exe": "cd8753eb2388c7d8863c56a0fe3f260a89a887f43c234eefa8146220b6ee5b23"
       },
       "scenario_sha256": "8ff9cf67d1aa7bd2c5a84da30218a3026aafdb7ed4ab31e4348dfb2997a0b0e1",
-      "graphics_sha256": "25ce9cb75e4fe78700f0a820cefa644c81c52488b2ed27572f70b3d27b14f5dd",
-      "opening_sha256": "38c3b6cee792e30225ed67bba75c331939d45806fcde1cecf6a14fc7aaace688"
+      "graphics_sha256": "6112e4f63230be37e4ee1390d35c5a110c1253533cb5aa58c5c6cf2afcea818b",
+      "opening_sha256": "85eab3b67e20f84e121009c7a82e7d51edb863fb14eac790266ce83c171493ba"
     },
     "fan-disc": {
       "exe": "ruitomofd.exe",
@@ -22,8 +22,8 @@
         "patch2.xp3": "ec74936c67079bd0fecfce432e9c71b39d52d456c553093192c963912fb0cf3f"
       },
       "scenario_sha256": "5902ae5e4ac00730cafc49ed266944e543e82537b97562df2f37703cd7c2ab79",
-      "graphics_sha256": "980f256c0509ea423035969eb491e687534b4bd43295dd4f2eaabb7ccdd592c6",
-      "opening_sha256": "4038a69a853bf7d890649b2b48377584e5214b64a20e2aefbb442351419b4113"
+      "graphics_sha256": "41b3643b18931029c680cfddf09cac8e383ba3f8ad16c84238404f195b73402a",
+      "opening_sha256": "9a877a58a0ad432a40267065c1bc478475ef95760c45e38cbc08dcbcb91f8e7b"
     }
   },
   "payloads": {
@@ -61,7 +61,7 @@
       {
         "source": "full-voice/KoreanLaunch.json",
         "path": "KoreanLaunch.json",
-        "sha256": "a608393cf08a1013a2029488f5333b53131da420e13888199295b442d97abf48"
+        "sha256": "af0048ba4ed1335ae4d9639dcbffeba2494a46a9b3687e1169e9f45083e609ba"
       },
       {
         "source": "full-voice/KoreanMenuBridge.cfg",
@@ -71,7 +71,7 @@
       {
         "source": "full-voice/patch.xp3",
         "path": "patch.xp3",
-        "sha256": "25ce9cb75e4fe78700f0a820cefa644c81c52488b2ed27572f70b3d27b14f5dd"
+        "sha256": "6112e4f63230be37e4ee1390d35c5a110c1253533cb5aa58c5c6cf2afcea818b"
       },
       {
         "source": "full-voice/patch2.xp3",
@@ -123,7 +123,7 @@
       {
         "source": "fan-disc/KoreanLaunch.json",
         "path": "KoreanLaunch.json",
-        "sha256": "96a3aa843af89b5f2854ab9876fa99a1c1566620f524a760b1cd6a49bf62711b"
+        "sha256": "f002e4904823725cc1f911d61e152078c916ca5729dedbadb91159e1d7d6af69"
       },
       {
         "source": "fan-disc/KoreanMenuBridge.cfg",
@@ -133,7 +133,7 @@
       {
         "source": "fan-disc/patch.xp3",
         "path": "patch.xp3",
-        "sha256": "980f256c0509ea423035969eb491e687534b4bd43295dd4f2eaabb7ccdd592c6"
+        "sha256": "41b3643b18931029c680cfddf09cac8e383ba3f8ad16c84238404f195b73402a"
       },
       {
         "source": "fan-disc/patch3.xp3",
