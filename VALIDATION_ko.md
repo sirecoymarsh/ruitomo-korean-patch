@@ -1,3 +1,19 @@
+# 한국어 패치 검증 · 2026.12.09 (통합 하이브리드 개편)
+
+## 2026.12.09 개편 검증 요약
+
+- **단일 `patch2.xp3` 통합 (원본 파일·공식 1.02 `patch.xp3` 무손상)**:
+  - 본편 풀보이스판: 그래픽(189) + 시나리오(224) − 중복(3) = **410항목** 단일 `patch2.xp3` (`cd02ade399223880…`). `patch.xp3` 미배포.
+  - 팬디스크: 그래픽(439) + 시나리오(216) − 중복(3) = **652항목** 단일 `patch2.xp3` (`0b296a51a20099d0…`). 순정 공식 1.02 `patch.xp3` + `patch.xp3.sig`를 단 1바이트도 덮어쓰지 않고 보존.
+- **4종 실기 구동 교차 검증 (한국어 Windows 11, CP949, 로케일 에뮬레이터·글꼴 설치 없음, 오류 로그 `krkr.console.log` 0건)**:
+  1. 본편 `Start-Korean.exe` 실행 (CP949에 없는 `暁` 포함 일본어 폴더 `暁WORKS\るいは智を呼ぶ`): 창 제목 `루이는 토모를 부른다 풀보이스판`, 상단 메뉴 99항목 전부 한국어(`?` 0건·미번역 0건), 게임 종료 시 `Start-Korean.exe` 정상 종료(exit 0).
+  2. 본편 원본 `ruitomo_fve.exe` 직접 실행: 창 제목 `Rui wa Tomo o Yobu -Full Voice Edition-`, 상단 메뉴 영문 ASCII(`?` 0건).
+  3. 팬디스크 `Start-Korean.exe` 실행 (공식 1.02 `patch.xp3` + `patch.xp3.sig` 순정 배치, `RunAsInvoker` 환경변수 없음): 공식 1.02 `patch.xp3` 해시 불변, 창 제목 `루이는 토모를 부른다 팬디스크`, 상단 메뉴 100항목 전부 한국어(`?` 0건·미번역 0건), 게임 종료 시 `Start-Korean.exe` 정상 종료(exit 0).
+  4. 팬디스크 원본 `ruitomofd_start.exe` 직접 실행: 창 제목 `Rui wa Tomo o Yobu FD -Asu no Mukou ni Mieru Kaze-`, 상단 메뉴 영문 ASCII(`?` 0건).
+- **정적 점검 및 무결성**: `patch-preflight` (ZIP 및 `Start-Korean.cs`/`.exe`) 0 errors / 0 warnings, `SHA256SUMS.txt` 18/18 일치, `KoreanMenuState.tsv` 찌꺼기 파일 생성 0건.
+
+---
+
 # 한국어 패치 검증 · 2026.12.08
 
 ## 이번 판에서 확인한 항목
