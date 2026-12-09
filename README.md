@@ -22,9 +22,10 @@
 
 ## 실행 환경 및 안내
 
-- **로케일 에뮬레이터 불필요 (Windows 10 1903+ / Windows 11)**:
-  - 동봉된 `*.exe.manifest`가 해당 게임 프로세스에만 자동으로 일본어 코드페이지(CP932)와 `asInvoker` 권한을 적용하므로, 원본 EXE를 수정하지 않고도 한국어 Windows에서 바로 실행됩니다.
-  - **주의(Windows 매니페스트 캐시)**: 패치 적용 전에 같은 폴더에서 원본 게임을 한 번이라도 실행한 적이 있다면, Windows가 이전 상태를 기억해 첫 실행에서 코드페이지 오류가 날 수 있습니다. 이 경우 **PC를 한 번 재부팅**하거나 기존처럼 **일본어 로케일(Locale Emulator)**로 실행하시면 바로 해결됩니다 *(Locale Emulator로 게임을 켠 뒤에도 `Start-Korean.exe`를 한 번 누르면 상단 메뉴·창 제목이 즉시 한국어로 바뀝니다)*.
+- **로케일 에뮬레이터 안내 (Windows 11 불필요 / Windows 10은 Locale Emulator 사용)**:
+  - **Windows 11**: 동봉된 `*.exe.manifest`(`activeCodePage=ja-JP`, `asInvoker`)가 해당 게임 프로세스에만 자동으로 일본어 코드페이지(CP932)를 적용하므로, 별도 로케일 에뮬레이터 없이 바로 실행됩니다.
+  - **Windows 10**: Microsoft 스펙상 `activeCodePage`의 `ja-JP` 값은 Windows 11 이상부터 지원되므로, Windows 10에서는 기존처럼 **Locale Emulator(또는 일본어 시스템 로캘)**로 원본 EXE를 실행해 주세요. *(Locale Emulator로 게임을 켠 뒤 `Start-Korean.exe`를 한 번 눌러 주면 상단 메뉴·창 제목 한국어화도 그대로 적용됩니다.)*
+  - **주의(Windows 11 매니페스트 캐시)**: 패치 적용 전에 같은 폴더에서 원본 게임을 한 번이라도 실행한 적이 있다면, Windows가 이전 상태를 기억해 첫 실행에서 코드페이지 오류가 날 수 있습니다. 이 경우 **PC를 한 번 재부팅**하거나 **Locale Emulator**로 실행하시면 바로 해결됩니다.
   - **폴더 경로**: 게임 폴더 및 상위 폴더 이름에 **한글**이 들어가면 CP932 경로에서 오류가 나므로, 영문·숫자 경로(예: `D:\Games\ruitomo`) 또는 원본 일본어 폴더명(`るいは智を呼ぶ`, `暁WORKS` 등)을 사용해 주세요.
 - **글꼴**:
   - `Start-Korean.exe`로 실행하면 `ko-fonts\NotoSansKR-VF.ttf`(`Noto Sans KR Medium`)가 게임 실행 중 자동 임시 등록됩니다.
@@ -43,7 +44,7 @@
 - **2026.12.09 (통합 하이브리드 개편)**:
   - 그래픽·시나리오를 **단일 `patch2.xp3`**로 통합하여 본편·팬디스크 모두 **원본 파일 및 팬디스크 공식 1.02 `patch.xp3` 무손상 보존** + 순정 1.02 환경에서의 `patch2.xp3` 공백 문제 원천 해결.
   - PowerShell 설치기·실행기(`Install.ps1`, `Start-Korean.ps1`)와 원본 EXE SHA-256 해시 잠금 전면 제거 → 패키지판·DL판 등 판본에 관계없이 단순 복사 적용.
-  - 누락돼 있던 `*.exe.manifest`(`activeCodePage=ja-JP`, `asInvoker`) 정식 동봉으로 한국어 Windows 및 일본어 폴더명에서 원본 실행 파일·`Start-Korean.exe` 모두 바로 구동 지원.
+  - 누락돼 있던 `*.exe.manifest`(`activeCodePage=ja-JP`, `asInvoker`) 정식 동봉으로 한국어 Windows 11 및 일본어 폴더명에서 별도 로케일 에뮬레이터 없이 원본 실행 파일·`Start-Korean.exe` 모두 바로 구동 지원 *(Windows 10은 Locale Emulator 실행 후 `Start-Korean.exe` 보조 실행 지원)*.
   - 경량 네이티브 실행기 겸 메뉴 브리지 **`Start-Korean.exe`**(소스 `source/Start-Korean.cs` 공개) 도입: PowerShell·임시 컴파일·`KoreanMenuState.tsv` 없이 메모리상에서 영문 상단 메뉴·창 제목을 100% 유니코드 한국어로 실시간 변환하고 권장 글꼴을 임시 등록.
   - 원본 EXE 직접 실행 시에도 상단 메뉴·창 제목이 영문 ASCII로 깔끔하게 표시되고, TJS 자동 글꼴 선택(`Noto Sans KR Medium` → `Malgun Gothic`)으로 오류 없이 구동.
 - **2026.12.08**: 두 오프닝의 처음·마지막 한글 타이틀 로고 위치와 장면 전환 보정.
