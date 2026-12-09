@@ -1,35 +1,50 @@
-# 루이는 토모를 부른다 한국어 패치 · 2026.12.09
+# 루이는 토모를 부른다 한국어 패치 · 2026.12.09-r2
 
 본편 **풀보이스판**과 **팬디스크**용 비공식 한국어 패치입니다. 두 게임의 시나리오·시스템·UI·그래픽·오프닝 자막 한국어화와 조작 편의 기능을 묶었습니다. 원본 게임, 실행 파일, 개인 세이브는 포함하지 않습니다. 2008년 초판은 이 배포의 대상이 아닙니다.
 
 [최신 패치 다운로드 (GitHub 릴리즈 페이지)](https://github.com/sirecoymarsh/ruitomo-korean-patch/releases)
 
-> **2026.12.09 전면 개편 안내**: PowerShell 설치기·원본 EXE SHA-256 해시 잠금·강제 세이브 분리를 모두 없애고, 그래픽·시나리오를 **단일 `patch2.xp3`**로 통합했습니다. **원본 EXE와 팬디스크 공식 1.02 `patch.xp3`를 단 한 바이트도 덮어쓰지 않으며**, 동봉된 **`Start-Korean.exe`**로 실행해도(상단 메뉴까지 100% 한국어), **원본 EXE로 직접 실행해도**(상단 메뉴만 영문, 게임 내부 100% 한국어) 모두 오류 없이 작동합니다.
+> **2026.12.09-r2 긴급 수정 안내**:
+> - `2026.12.09` 초기판에서 글꼴 자동 선택 함수(`koPickFont`)가 Kirikiri2 `font.getList()` 필수 인자를 누락해 **`Noto Sans KR Medium`이 설치돼 있어도 무조건 얇은 `맑은 고딕(Malgun Gothic)`으로 떨어지던 버그**를 수정했습니다.
+> - 기존 `2026.12.09`에서 `Malgun Gothic`이 저장돼 버린 세이브(`datasc.ksd`)도 이번 패치를 덮어쓰고 실행하면 **자동으로 `Noto Sans KR Medium`으로 복구**됩니다.
+> - **`Start-Korean.exe`**에 Windows 11 매니페스트 캐시 자동 갱신(원본 EXE 내용은 단 1바이트도 변경하지 않고 타임스탬프만 1회 갱신)을 추가했습니다.
 
 ## 설치 및 실행 (원본 파일 무손상 · 3초 복사)
 
+원본 EXE와 팬디스크 공식 1.02 `patch.xp3`를 단 한 바이트도 덮어쓰지 않고, 패치 파일만 게임 폴더에 복사해 사용하는 통합 패치입니다.
+
 1. 소유한 원본 게임을 먼저 설치하고 실행되는지 확인합니다. 팬디스크는 **공식 1.02 업데이트**(`patch.xp3`)가 적용돼 있어야 합니다.
-2. GitHub 릴리즈 페이지에서 최신 패치 압축 파일을 받아 압축을 풉니다.
+2. [GitHub 릴리즈 페이지](https://github.com/sirecoymarsh/ruitomo-korean-patch/releases)에서 최신 패치 파일을 받아 압축을 풉니다.
 3. **본편 풀보이스판** (`ruitomo_fve.exe`가 있는 폴더):
    - `full-voice` 폴더 안의 모든 파일·폴더(`patch2.xp3`, `version.dll`, `ruitomo_fve.exe.manifest`, `Start-Korean.exe`, `Start-Korean.cfg`, `ko-fonts`)를 게임 폴더에 그대로 복사합니다.
-   - **권장 실행**: **`Start-Korean.exe`** 실행 *(상단 윈도우 메뉴·창 제목까지 100% 한국어 + 권장 글꼴 자동 적용)*
-   - **대체 실행**: 원본 `ruitomo_fve.exe` 직접 실행 *(상단 메뉴·창 제목만 영문, 게임 내부 100% 한국어)*
 4. **팬디스크** (공식 1.02 `patch.xp3`가 있는 폴더):
    - 공식 1.02의 `patch.xp3`(및 `patch.xp3.sig`)는 건드리지 말고 그대로 둡니다.
    - `fan-disc` 폴더 안의 모든 파일·폴더(`patch2.xp3`, `version.dll`, `ruitomofd.exe.manifest`, `ruitomofd_start.exe.manifest`, `Start-Korean.exe`, `Start-Korean.cfg`, `ko-fonts`)를 게임 폴더에 그대로 복사합니다.
-   - **권장 실행**: **`Start-Korean.exe`** 실행 *(상단 윈도우 메뉴·창 제목까지 100% 한국어 + 권장 글꼴 자동 적용)*
-   - **대체 실행**: 원본 `ruitomofd_start.exe`(또는 보유 판본의 기존 원본 실행 파일) 직접 실행 *(상단 메뉴·창 제목만 영문, 게임 내부 100% 한국어)*
 
-## 실행 환경 및 안내
+## Windows 11 vs Windows 10 실행 방법 & `Start-Korean.exe` 안내
 
-- **로케일 에뮬레이터 안내 (Windows 11 불필요 / Windows 10은 Locale Emulator 사용)**:
-  - **Windows 11**: 동봉된 `*.exe.manifest`(`activeCodePage=ja-JP`, `asInvoker`)가 해당 게임 프로세스에만 자동으로 일본어 코드페이지(CP932)를 적용하므로, 별도 로케일 에뮬레이터 없이 바로 실행됩니다.
-  - **Windows 10**: Microsoft 스펙상 `activeCodePage`의 `ja-JP` 값은 Windows 11 이상부터 지원되므로, Windows 10에서는 기존처럼 **Locale Emulator(또는 일본어 시스템 로캘)**로 원본 EXE를 실행해 주세요. *(Locale Emulator로 게임을 켠 뒤 `Start-Korean.exe`를 한 번 눌러 주면 상단 메뉴·창 제목 한국어화도 그대로 적용됩니다.)*
-  - **주의(Windows 11 매니페스트 캐시)**: 패치 적용 전에 같은 폴더에서 원본 게임을 한 번이라도 실행한 적이 있다면, Windows가 이전 상태를 기억해 첫 실행에서 코드페이지 오류가 날 수 있습니다. 이 경우 **PC를 한 번 재부팅**하거나 **Locale Emulator**로 실행하시면 바로 해결됩니다.
-  - **폴더 경로**: 게임 폴더 및 상위 폴더 이름에 **한글**이 들어가면 CP932 경로에서 오류가 나므로, 영문·숫자 경로(예: `D:\Games\ruitomo`) 또는 원본 일본어 폴더명(`るいは智を呼ぶ`, `暁WORKS` 등)을 사용해 주세요.
-- **글꼴**:
-  - `Start-Korean.exe`로 실행하면 `ko-fonts\NotoSansKR-VF.ttf`(`Noto Sans KR Medium`)가 게임 실행 중 자동 임시 등록됩니다.
-  - 원본 EXE로 직접 실행해도 별도 글꼴 설치 없이 Windows 기본 **맑은 고딕(`Malgun Gothic`)**으로 자동 표시되며, `ko-fonts\NotoSansKR-VF.ttf`를 더블클릭해 1회 설치하면 원본 EXE 직접 실행 시에도 `Noto Sans KR Medium`이 자동 적용됩니다.
+### 1) Windows 11 사용자 (로케일 에뮬레이터 불필요)
+- 동봉된 `*.exe.manifest`(`activeCodePage=ja-JP`, `asInvoker`)가 게임 프로세스에만 자동으로 일본어 코드페이지(CP932)를 적용합니다.
+- **권장 실행**: **`Start-Korean.exe`** 더블클릭 → 로케일 에뮬레이터 없이 바로 실행되며 **상단 윈도우 메뉴·창 제목까지 100% 한국어 + `Noto Sans KR Medium` 글꼴 자동 임시 등록**이 한 번에 적용됩니다.
+- **원본 EXE 직접 실행**: 원본 `ruitomo_fve.exe` / `ruitomofd_start.exe`로도 바로 실행됩니다(상단 메뉴만 영문, 게임 내부 100% 한국어).
+- **Windows 11 매니페스트 캐시(SxS 캐시) 참고**:
+  - 패치를 넣기 전에 **같은 폴더에서 원본 게임을 한 번이라도 실행한 적이 있다면**, Windows 11이 이전 매니페스트 상태를 캐시해 두어 원본 EXE를 단독으로 바로 눌렀을 때 코드페이지 오류가 날 수 있습니다.
+  - **`Start-Korean.exe`로 1회 실행**하면 원본 EXE 바이트를 건드리지 않고 캐시만 자동 갱신해 해결되며, 원본 EXE만 쓰시는 경우 **PC 1회 재부팅** 또는 **게임 폴더 이름을 살짝 변경**(또는 Locale Emulator 실행)하시면 즉시 해결됩니다.
+
+### 2) Windows 10 사용자 (또는 Locale Emulator를 사용하는 경우)
+- Microsoft Windows 스펙상 매니페스트의 `activeCodePage=ja-JP`는 **Windows 11 이상**에서만 지원됩니다. 따라서 **Windows 10**에서는 기존처럼 **Locale Emulator(일본어 로케일)** 또는 일본어 시스템 로캘로 원본 실행 파일(`ruitomo_fve.exe` / `ruitomofd_start.exe`)을 실행해 주세요.
+- **이미 Locale Emulator로 게임을 켠 상태에서 `Start-Korean.exe`를 눌러도 됩니다!**
+  - `Start-Korean.exe`는 게임이 꺼져 있으면 게임을 실행하고, **이미 게임이 실행 중이면 중복 실행하지 않고 떠 있는 게임 창에만 붙어서 상단 윈도우 메뉴(`파일/화면/진행/텍스트 표시/도움말`)와 창 제목을 즉시 한국어로 바꿔 줍니다.**
+  - 따라서 Locale Emulator 사용자는 아래 순서로 실행하시면 상단 메뉴와 선명한 글꼴까지 모두 완벽하게 적용됩니다:
+    1. 최초 1회만 `ko-fonts\NotoSansKR-VF.ttf`를 더블클릭해 **설치** *(권장 글꼴 적용 — 아래 글꼴 항목 참고)*
+    2. 원본 게임 실행 파일(`ruitomo_fve.exe` / `ruitomofd_start.exe`)을 **Locale Emulator(일본어 로케일)**로 실행
+    3. *(선택)* 상단 메뉴·창 제목도 한국어로 보고 싶다면, **게임이 켜진 상태에서 `Start-Korean.exe`를 한 번 더블클릭** *(게임이 꺼질 때 함께 자동 종료됩니다)*
+
+### 3) 공통 주의사항
+- **폴더 경로**: 게임 폴더 및 상위 폴더 이름에 **한글**이 들어가면 CP932 경로에서 오류가 나므로, 영문·숫자 경로(예: `D:\Games\ruitomo`) 또는 원본 일본어 폴더명(`るいは智を呼ぶ`, `暁WORKS` 등)을 사용해 주세요.
+- **글꼴 (`Noto Sans KR Medium` 권장)**:
+  - `Start-Korean.exe`로 게임을 직접 실행하면 `ko-fonts\NotoSansKR-VF.ttf`(`Noto Sans KR Medium`)가 자동 임시 등록되어 선명하게 표시됩니다.
+  - 원본 EXE를 직접 실행하거나 **Locale Emulator로 실행**하시는 경우, **`ko-fonts\NotoSansKR-VF.ttf`를 더블클릭해 1회 설치**해 두시면 구형 Kirikiri2 엔진에서 `맑은 고딕`이 1px로 얇고 거칠게 보이는 현상 없이 깔끔한 `Noto Sans KR Medium`으로 표시됩니다. *(미설치 시에도 오류 없이 Windows 기본 `맑은 고딕`으로 자동 폴백됩니다.)*
 - **기존 세이브 보존**:
   - 세이브 폴더를 강제로 변경하지 않으므로 기존에 플레이하던 세이브를 그대로 이어서 사용할 수 있습니다.
 - **필수 런타임**:
@@ -41,12 +56,15 @@
 
 ## 포함 기능과 최신 수정
 
+- **2026.12.09-r2 (글꼴 자동 선택 수정 + Win11 캐시 자동 갱신)**:
+  - `config.tjs`의 `koPickFont()`가 `font.getList()`를 무인자로 호출해 예외로 빠지며 항상 `"Malgun Gothic"`(얇은 1px 맑은 고딕)으로 떨어지던 버그 수정 → `font.getList(fsfNoVertical | fsfTrueTypeOnly)`로 정상 조회해 **`Noto Sans KR Medium`** 최우선 적용(`맑은 고딕` 폴백도 한국어 Windows GDI 이름 우선).
+  - `custom.tjs`의 `koReadableFontVersion`을 `3`으로 올리고 문자열 치환 버그 수정 → 기존 `2026.12.09` 실행으로 `"Malgun Gothic"`이 저장된 세이브(`datasc.ksd`)도 덮어쓰고 켜는 즉시 자동으로 `Noto Sans KR Medium`으로 복구.
+  - `Start-Korean.exe`에 Windows 11 매니페스트 캐시(SxS 캐시) 자동 갱신(`LastWriteTimeUtc` 1회 갱신, 원본 EXE 바이트·SHA-256 무변경) 및 `WM_FONTCHANGE` 브로드캐스트 추가.
+  - `README.md` 및 동봉 `README_ko.txt`에 Windows 11 vs Windows 10 실행법과 Locale Emulator 실행 후 `Start-Korean.exe` 보조 실행(중복 실행 없이 상단 메뉴 한국어화) 안내 보강.
 - **2026.12.09 (통합 하이브리드 개편)**:
   - 그래픽·시나리오를 **단일 `patch2.xp3`**로 통합하여 본편·팬디스크 모두 **원본 파일 및 팬디스크 공식 1.02 `patch.xp3` 무손상 보존** + 순정 1.02 환경에서의 `patch2.xp3` 공백 문제 원천 해결.
   - PowerShell 설치기·실행기(`Install.ps1`, `Start-Korean.ps1`)와 원본 EXE SHA-256 해시 잠금 전면 제거 → 패키지판·DL판 등 판본에 관계없이 단순 복사 적용.
-  - 누락돼 있던 `*.exe.manifest`(`activeCodePage=ja-JP`, `asInvoker`) 정식 동봉으로 한국어 Windows 11 및 일본어 폴더명에서 별도 로케일 에뮬레이터 없이 원본 실행 파일·`Start-Korean.exe` 모두 바로 구동 지원 *(Windows 10은 Locale Emulator 실행 후 `Start-Korean.exe` 보조 실행 지원)*.
-  - 경량 네이티브 실행기 겸 메뉴 브리지 **`Start-Korean.exe`**(소스 `source/Start-Korean.cs` 공개) 도입: PowerShell·임시 컴파일·`KoreanMenuState.tsv` 없이 메모리상에서 영문 상단 메뉴·창 제목을 100% 유니코드 한국어로 실시간 변환하고 권장 글꼴을 임시 등록.
-  - 원본 EXE 직접 실행 시에도 상단 메뉴·창 제목이 영문 ASCII로 깔끔하게 표시되고, TJS 자동 글꼴 선택(`Noto Sans KR Medium` → `Malgun Gothic`)으로 오류 없이 구동.
+  - `*.exe.manifest`(`activeCodePage=ja-JP`, `asInvoker`) 정식 동봉 및 경량 네이티브 실행기 겸 메뉴 브리지 **`Start-Korean.exe`**(소스 `source/Start-Korean.cs` 공개) 도입.
 - **2026.12.08**: 두 오프닝의 처음·마지막 한글 타이틀 로고 위치와 장면 전환 보정.
 - **2026.12.06-r2**: 시나리오 118개 파일(257행) 번역 다듬기 — 히라가나 루비 잔존·조사 경계 교정, 일본 관용구 8곳 현지화, 일본식 음차 감탄사·호흡 한국어 자연화, 줄바꿈 조사 분리 및 오타 교정(줄 수 100% 보존).
 - **2026.12.06**: 팬디스크 인물 소개 6컷·본편 제작진 3컷 기울기 조판, 가사 깨짐 글리프 4곳 수정, 두 오프닝 보컬 가사 40구간(본편 21·팬디스크 19) 이중 자막 수록.

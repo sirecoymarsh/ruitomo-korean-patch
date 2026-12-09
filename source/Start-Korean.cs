@@ -91,6 +91,12 @@ internal static class StartKorean
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr FindWindowExW(IntPtr hwndParent, IntPtr hwndChildAfter, string lpszClass, string lpszWindow);
 
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern bool SendNotifyMessageW(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
+
+    private static readonly IntPtr HWND_BROADCAST = new IntPtr(0xFFFF);
+    private const uint WM_FONTCHANGE = 0x001D;
+
     private static readonly Dictionary<string, string> ExactMap = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         // Top-level & File menu
@@ -485,6 +491,26 @@ internal static class StartKorean
         return sb.ToString();
     }
 
+    private static void TouchForManifestCacheIfNeeded(string exePath)
+    {
+        try
+        {
+            if (Environment.OSVersion.Version.Build < 20348) return; // Windows 11+ (activeCodePage=ja-JP)
+            if (!File.Exists(exePath)) return;
+            string manifestPath = exePath + ".manifest";
+            if (!File.Exists(manifestPath)) return;
+            // If the EXE predates the copied .exe.manifest, Windows 11's SxS cache may remember a pre-patch launch.
+            // Updating LastWriteTimeUtc once invalidates the SxS cache with zero byte changes (SHA-256 unchanged).
+            DateTime exeTime = File.GetLastWriteTimeUtc(exePath);
+            DateTime manTime = File.GetLastWriteTimeUtc(manifestPath);
+            if (exeTime < manTime)
+            {
+                File.SetLastWriteTimeUtc(exePath, DateTime.UtcNow);
+            }
+        }
+        catch { }
+    }
+
     private static string FolderMutexName(string root)
     {
         using (var sha = SHA256.Create())
@@ -549,7 +575,12 @@ internal static class StartKorean
             {
                 if (File.Exists(fontPath))
                 {
-                    try { fontLoaded = AddFontResourceExW(fontPath, 0, IntPtr.Zero) > 0; } catch { fontLoaded = false; }
+                    try
+                    {
+                        fontLoaded = AddFontResourceExW(fontPath, 0, IntPtr.Zero) > 0;
+                        if (fontLoaded) SendNotifyMessageW(HWND_BROADCAST, WM_FONTCHANGE, IntPtr.Zero, IntPtr.Zero);
+                    }
+                    catch { fontLoaded = false; }
                 }
 
                 Process game = FindTargetProcess(targetExe);
@@ -561,6 +592,10 @@ internal static class StartKorean
                         MessageBox.Show("실행 파일을 찾을 수 없습니다: " + Path.GetFileName(launcherExe) + "\n게임이 설치된 폴더에 패치 파일을 복사해 주세요.", "루이토모 한국어 패치", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return 1;
                     }
+
+                    TouchForManifestCacheIfNeeded(launcherExe);
+                    if (!string.Equals(targetExe, launcherExe, StringComparison.OrdinalIgnoreCase))
+                        TouchForManifestCacheIfNeeded(targetExe);
 
                     var psi = new ProcessStartInfo
                     {
@@ -601,7 +636,12 @@ internal static class StartKorean
             {
                 if (fontLoaded)
                 {
-                    try { RemoveFontResourceExW(fontPath, 0, IntPtr.Zero); } catch { }
+                    try
+                    {
+                        RemoveFontResourceExW(fontPath, 0, IntPtr.Zero);
+                        SendNotifyMessageW(HWND_BROADCAST, WM_FONTCHANGE, IntPtr.Zero, IntPtr.Zero);
+                    }
+                    catch { }
                 }
             }
         }
